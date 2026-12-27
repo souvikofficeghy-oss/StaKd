@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10231d" />
+  <title>StaKd: Your year, StaKd.</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand"><span class="brand-mark">StaKd</span><div><b>365 SAVINGS CHALLENGE</b><small>Your year, StaKd.</small></div></div>
+      <button id="signout" class="quiet hidden">Sign out</button>
+    </header>
+
+    <section id="auth" class="auth card">
+      <div class="eyebrow">YOUR PERSONAL SAVINGS SPACE</div>
+      <h1>Stack your savings. One number at a time.</h1>
+      <p class="muted">Sign in with your dedicated email to track your 365-number challenge.</p>
+      <label>Email address<input id="email" type="email" placeholder="you@example.com" autocomplete="email" /></label>
+      <label>Password<input id="password" type="password" placeholder="At least 8 characters" autocomplete="current-password" /></label>
+      <div class="auth-actions"><button id="signup" class="secondary">Create account</button><button id="signin" class="primary">Sign in</button></div>
+      <p id="authmsg" class="message"></p>
+      <p class="tiny">Email/password authentication is handled by your own Supabase project after setup.</p>
+    </section>
+
+    <section id="app" class="hidden">
+      <section class="hero card">
+        <div class="hero-head"><div><div class="eyebrow">YOUR 365-DAY GOAL</div><h1>₹<span id="total">0</span></h1><p class="muted">of ₹66,795 confirmed</p></div><div class="donut"><strong id="percent">0%</strong><small>complete</small></div></div>
+        <div class="progress"><span id="bar"></span></div>
+        <div class="stats">
+          <div><b id="done">0/365</b><small>Numbers completed</small></div>
+          <div><b id="remaining">₹66,795</b><small>Target remaining</small></div>
+          <div><b id="logins">1</b><small>Login days</small></div>
+          <div><b id="streak">1 day</b><small>Current streak</small></div>
+        </div>
+      </section>
+
+      <section class="card contribution">
+        <div class="section-title"><div><div class="eyebrow">NEXT STEP</div><h2>Record a contribution</h2></div><span class="pill">Proof required</span></div>
+        <p class="muted">Choose any available amount. Each number can be used only once.</p>
+        <div class="selected"><small>Selected amount</small><strong id="selected">Choose a square below</strong></div>
+        <div class="form-grid">
+          <label>Transaction ID / UTR / URN<input id="txn" placeholder="Enter the payment reference" /></label>
+          <label>Payment screenshot<input id="proof" type="file" accept="image/png,image/jpeg,application/pdf" /></label>
+        </div>
+        <button id="submit" class="primary wide" disabled>Submit for verification</button>
+        <p id="submitmsg" class="message"></p>
+        <p class="tiny">A submission stays pending until the account owner/admin verifies the payment. A screenshot and reference number do not independently prove settlement.</p>
+      </section>
+
+      <section class="card">
+        <div class="section-title"><div><div class="eyebrow">YOUR NUMBER BOARD</div><h2>Choose an unused number</h2></div><div class="legend"><span class="dot available"></span> Available <span class="dot pending"></span> Pending <span class="dot completed"></span> Completed</div></div>
+        <div id="grid" class="number-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-title"><div><div class="eyebrow">ACTIVITY</div><h2>Contribution history</h2></div></div>
+        <div id="history" class="history"><p class="muted">No contributions yet.</p></div>
+      </section>
+      <footer>365 challenge · All amounts in INR · Time zone: Asia/Kolkata</footer>
+    </section>
+  </main>
+  <script type="module" src="/src.js"></script>
+</body>
+</html>
